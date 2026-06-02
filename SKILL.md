@@ -2,9 +2,11 @@
 name: skill-publish
 version: 1.0.0
 homepage: https://github.com/spikesubingrui-design/skill-publish
+clawhub_slug: skill-dual-publish
 description: >-
   将 workspace/skills 下的新技能自动发布到 GitHub 与 ClawHub 双端口。
-  在创建/更新 SKILL.md 后必须执行。触发词：发布 skill / skill publish / 双端口发布 / publish to clawhub
+  在创建/更新 SKILL.md 后必须执行。ClawHub slug: skill-dual-publish。
+  触发词：发布 skill / skill publish / 双端口发布 / publish to clawhub
 ---
 
 # Skill 双端口发布（GitHub + ClawHub）
@@ -35,9 +37,12 @@ bash ~/.openclaw/workspace/scripts/skill-publish-dual.sh <skill-name>
 ```bash
 bash ~/.openclaw/workspace/scripts/skill-publish-dual.sh human-distill
 bash ~/.openclaw/workspace/scripts/skill-publish-dual.sh my-skill --bump patch -c "Fix triggers"
+bash ~/.openclaw/workspace/scripts/skill-publish-dual.sh my-skill --slug my-unique-slug   # ClawHub 重名时
 ```
 
 **必须用 skill 文件夹名或绝对路径。** ClawHub 对相对路径 `.` 会报 `SKILL.md required`——脚本已用绝对路径规避。
+
+ClawHub slug 默认等于 `SKILL.md` 的 `name`；若被占用，在 frontmatter 加 `clawhub_slug:` 或传 `--slug`。
 
 ## 发布前检查清单
 
